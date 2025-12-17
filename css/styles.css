@@ -1,0 +1,263 @@
+/* =========================================
+   1. VARIABLES GLOBALES Y RESET
+   ========================================= */
+:root {
+    --neon-blue: #00f3ff;
+    --neon-red: #ff3c3c;
+    --neon-green: #00ff41;
+    --neon-yellow: #ffc107;
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    --card-bg: #212529;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('../imagenes/background.png') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-overlay);
+    z-index: -1;
+}
+
+a { text-decoration: none; }
+
+/* =========================================
+   2. CLASES DE UTILIDAD NEÓN
+   ========================================= */
+.text-neon-blue { color: var(--neon-blue) !important; text-shadow: 0 0 10px var(--neon-blue); }
+.text-neon-red { color: var(--neon-red) !important; text-shadow: 0 0 10px var(--neon-red); }
+.border-neon-blue { border-color: var(--neon-blue) !important; box-shadow: 0 0 15px rgba(0, 243, 255, 0.2); }
+.border-neon-red { border-color: var(--neon-red) !important; box-shadow: 0 0 15px rgba(255, 60, 60, 0.2); }
+
+/* =========================================
+   3. ESTILOS GENERALES Y HOME
+   ========================================= */
+.navbar { backdrop-filter: blur(10px); }
+.hero-card { transition: all 0.4s ease; overflow: hidden; border: 2px solid #444; }
+.hero-card:hover { border-color: var(--neon-blue) !important; box-shadow: 0 0 25px rgba(0, 191, 255, 0.3); transform: translateY(-5px); }
+.hero-card img { transition: transform 0.6s; }
+.hero-card:hover img { transform: scale(1.1); opacity: 0.8 !important; }
+
+/* List Group Items */
+.list-group-item-neon {
+    background-color: rgba(33, 37, 41, 0.9) !important;
+    border: 1px solid #444 !important;
+    color: white !important;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+.list-group-item-neon:hover {
+    background-color: #000 !important;
+    border-color: var(--neon-blue) !important;
+    box-shadow: inset 0 0 20px rgba(0, 191, 255, 0.2);
+    transform: translateX(10px) scale(1.02);
+    z-index: 10;
+}
+.list-group-item-neon:nth-child(even):hover {
+    border-color: var(--neon-red) !important;
+    box-shadow: inset 0 0 20px rgba(255, 0, 79, 0.2);
+}
+.game-thumb { border: 1px solid #555; transition: transform 0.3s ease; }
+.list-group-item-neon:hover .game-thumb { border-color: white; transform: rotate(3deg) scale(1.1); }
+
+/* =========================================
+   4. JUEGO: TRES EN RAYA
+   ========================================= */
+.ttt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+}
+.cell {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; font-weight: bold; cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px solid white; transition: all 0.2s ease;
+}
+.cell:hover { background-color: rgba(255, 255, 255, 0.15); box-shadow: 0 0 10px rgba(255,255,255,0.1); }
+
+/* =========================================
+   5. JUEGO: TORRES DE HANOI (CORREGIDO)
+   ========================================= */
+.tower-container {
+    cursor: pointer;
+    position: relative;
+    width: 160px;
+    height: 250px;
+    display: flex;
+    flex-direction: column-reverse; /* Apilar discos desde abajo */
+    align-items: center;
+    border-bottom: 5px solid #444;
+    transition: background-color 0.3s;
+    margin: 0 10px;
+}
+.tower-container:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+/* Varilla */
+.tower-rod {
+    position: absolute;
+    bottom: 0;
+    width: 15px;
+    height: 180px;
+    background-color: #6c757d;
+    border-radius: 10px 10px 0 0;
+    z-index: 0; /* Detrás de los discos */
+    pointer-events: none;
+    box-shadow: inset 2px 0 5px rgba(0,0,0,0.5);
+}
+
+/* Discos - ESTO ES CRUCIAL PARA QUE SE VEAN */
+.disk {
+    z-index: 10; /* Encima de la varilla */
+    height: 35px; /* Altura obligatoria */
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    margin-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Colores de Discos */
+.disk-1 { width: 60px; background-color: var(--neon-blue); }
+.disk-2 { width: 100px; background-color: var(--neon-yellow); }
+.disk-3 { width: 140px; background-color: var(--neon-red); }
+
+/* =========================================
+   6. JUEGO: MEMORIA (CORREGIDO Y BLINDADO)
+   ========================================= */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    height: 100px;
+    background-color: #333; /* Color del reverso (gris oscuro) */
+    border: 2px solid var(--neon-blue);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* TRUCO PARA OCULTAR EL ICONO CUANDO ESTÁ BOCA ABAJO */
+    font-size: 0; 
+    color: transparent;
+    
+    transition: transform 0.4s, background-color 0.3s;
+    transform-style: preserve-3d;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* ESTADO VOLTEADO (BOCA ARRIBA) */
+.memory-card.flipped {
+    background-color: #fff;
+    border-color: white;
+    transform: rotateY(180deg);
+    
+    /* MOSTRAR EL ICONO AHORA */
+    font-size: 3rem;
+    color: black;
+}
+
+/* Indicador de turno activo en el marcador */
+.active-turn {
+    border: 2px solid white;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s;
+}
+
+/*-------------------------------------------------------------------------------*/
+
+/* =========================================
+   ESTILO GRAFFITI RGB (Rojo, Azul, Blanco)
+   ========================================= */
+.font-graffiti-rgb {
+    font-family: 'Permanent Marker', cursive, sans-serif;
+    
+    /* 1. Color de relleno principal: BLANCO */
+    color: #00f3ff !important; 
+    
+    /* Estilizado rebelde */
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    transform: rotate(-3deg) skewX(-5deg); /* Inclinación agresiva estilo callejero */
+    
+    /* LA MAGIA RGB: Capas de sombras */
+    text-shadow: 
+        /* Capa 1: Borde sólido ROJO (simula el trazo del spray) */
+        3px 3px 0px #e92929, 
+        -2px -2px 0px #e92929,
+        2px -2px 0px #e92929,
+        -2px 2px 0px #e92929,
+        
+        /* Capa 2: Efecto 3D/Bloque blanco detrás del rojo */
+        5px 5px 0px #000000,
+        
+        /* Capa 3: Resplandor Neón blanco difuminado */
+        0 0 30px rgba(255, 255, 255, 0.8);
+
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse: se endereza y brilla más */
+.hero-card:hover .font-graffiti-rgb {
+    transform: rotate(0deg) scale(1.1);
+    text-shadow: 
+        3px 3px 0px #ff0000, 
+        5px 5px 0px #ffffff,
+        0 0 50px rgb(255, 255, 255), /* Más brillo blanco */
+        0 0 20px rgba(255, 0, 0, 0.5); /* Un toque de brillo rojo extra */
+}
+
+/* Clase para aplicar el estilo graffiti */
+.graffiti-style {
+    font-family: 'Permanent Marker', cursive, sans-serif !important;
+    letter-spacing: 1.5px; /* Un poco de espacio para que se lea bien */
+    
+    /* Sombra negra sólida simple para contraste (sin colores locos) */
+    text-shadow: 3px 3px 0px #000000; 
+}
+
+/* Opcional: Si quieres que TODOS los párrafos de la web sean graffiti por defecto
+   descomenta la siguiente parte: */
+
+p, h1, h2, h3, h4, h5, h6 {
+    font-family: 'Permanent Marker', cursive, sans-serif !important;
+    text-shadow: 2px 2px 0px #000;
+}
+/* Solo aplica en pantallas menores a 768px (Celulares) */
+@media (max-width: 768px) {
+    .graffiti-style.fs-2 {
+        font-size: 1.5rem !important; /* Títulos de juegos más chicos */
+    }
+    .graffiti-style.fs-5 {
+        font-size: 1rem !important; /* Descripciones más chicas */
+    }
+    
+    /* Hacemos que la imagen del juego ocupe todo el ancho disponible si se ve muy chica */
+    .game-thumb {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 200px; /* Pero que no se pase de gigante */
+    }
+}

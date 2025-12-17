@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Memoria VS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        .memory-card {
+            /* Aseguramos que las cartas se vean bien */
+            font-size: 3rem; 
+            user-select: none;
+        }
+        /* Indicador de turno activo */
+        .active-turn {
+            border: 2px solid white;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-100 bg-black bg-opacity-90">
+
+    <div class="container text-center">
+        <h2 class="text-white fw-bold display-4 mb-4" style="font-family: 'Permanent Marker', cursive; text-shadow: 0 0 10px white;">MEMORIA VS</h2>
+        
+        <div class="d-flex justify-content-center gap-4 mb-4 align-items-center">
+            
+            <div id="panelJ1" class="p-3 rounded active-turn" style="min-width: 150px;">
+                <h4 class="text-neon-blue fw-bold m-0" style="text-shadow: 0 0 5px blue;">JUGADOR 1</h4>
+                <div class="display-5 fw-bold text-white">
+                    <span id="scoreJ1">0</span>
+                </div>
+                <small class="text-white-50">Parejas</small>
+            </div>
+
+            <div class="text-white fw-bold fs-4">VS</div>
+
+            <div id="panelJ2" class="p-3 rounded" style="min-width: 150px;">
+                <h4 class="text-neon-red fw-bold m-0" style="text-shadow: 0 0 5px red;">JUGADOR 2</h4>
+                <div class="display-5 fw-bold text-white">
+                    <span id="scoreJ2">0</span>
+                </div>
+                <small class="text-white-50">Parejas</small>
+            </div>
+            
+        </div>
+
+        <h4 id="turnText" class="text-neon-blue mb-4">Turno: JUGADOR 1</h4>
+
+        <div class="memory-grid mb-5" id="grid">
+            </div>
+
+        <a href="../index.html" class="btn btn-outline-danger btn-lg">Volver al Menú</a>
+    </div>
+
+    <div class="modal fade" id="winModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary text-white text-center p-5">
+                <h2 id="modalTitle" class="fw-bold display-4 mb-3" style="font-family: 'Permanent Marker', cursive;"></h2>
+                <p id="modalMsg" class="fs-4"></p>
+                <div class="mt-4">
+                    <button class="btn btn-primary me-2" onclick="location.reload()">Revancha</button>
+                    <a href="../index.html" class="btn btn-outline-danger">Salir</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/memory.js"></script>
+</body>
+</html>

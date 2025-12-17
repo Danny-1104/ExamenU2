@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>GAMES ZONE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+<body class="d-flex flex-column justify-content-center min-vh-100 bg-black bg-opacity-90">
+
+    <nav class="navbar navbar-dark border-bottom border-primary shadow-lg bg-black bg-opacity-75 sticky-top">
+        <div class="container justify-content-center">
+            <h1 class="card-title fw-bold text-center display-3 font-graffiti-rgb m-0">GAMES ZONE</h1>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row g-5 align-items-stretch">
+            
+            <div class="col-12 col-lg-5 mb-4">
+                <div class="card h-100 bg-dark text-white hero-card shadow">
+                    <img src="imagenes/imgsidebar.jpg" class="card-img h-100 object-fit-cover img-enhanced" alt="Portada Arcade">
+                    
+                    <div class="card-img-overlay d-flex flex-column justify-content-end bg-gradient-dark p-4" style="background: linear-gradient(to top, black, transparent);">
+    
+                        <h2 class="card-title fw-bold text-center display-3 font-graffiti-rgb mb-4">DESAFÍO TOTAL</h2>
+                        
+                        <p class="card-text fs-5 text-center text-white graffiti-style mb-4">
+                            Pon a prueba tus habilidades en nuestra colección de juegos clásicos reimaginados.
+                        </p>
+                        
+                        <button class="btn w-50 mt-2 graffiti-style mx-auto d-block" 
+                                onclick="playRandom()"
+                                style="border: 3px solid skyblue; color: skyblue; font-size: 1.5rem;"
+                                onmouseover="this.style.backgroundColor='skyblue'; this.style.color='black'"
+                                onmouseout="this.style.backgroundColor='transparent'; this.style.color='skyblue'">
+                                🎲 JUEGO ALEATORIO
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+                 <h2 class="text-neon-skyblue mb-4 border-bottom border-danger pb-2 d-inline-block graffiti-style" style="text-shadow: 3px 3px 0 black;">SELECCIONA TU MISIÓN</h2>
+                
+                <div class="list-group mt-2">
+                    
+                    <a href="pages/tictactoe.html" class="list-group-item list-group-item-action list-group-item-neon d-flex flex-column flex-md-row align-items-center p-5">
+                        <img src="imagenes/juego1.jpg" alt="Gato" class="game-thumb rounded mb-3 mb-md-0 me-md-4" width="180" height="110" style="object-fit: cover;">
+                        <div class="text-center text-md-start">
+                            <h5 class="card-text fs-3 graffiti-style mb-4" style="color: black; text-shadow: 0 0 2px white, 0 0 5px white, 0 0 10px white;">Tres en Raya</h5>
+                            <small class="card-text fs-5 text-white graffiti-style mb-4">Domina la grilla en este duelo táctico. Anticipa los movimientos de la IA, bloquea sus intentos y conecta tu línea ganadora antes de que sea tarde.</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/hanoi.html" class="list-group-item list-group-item-action list-group-item-neon d-flex flex-column flex-md-row align-items-center p-5">
+                        <img src="imagenes/juego2.png" alt="Hanoi" class="game-thumb rounded mb-3 mb-md-0 me-md-4" width="180" height="110" style="object-fit: cover;">
+                        <div class="text-center text-md-start">
+                            <h5 class="card-text fs-3 graffiti-style mb-4" style="color: black; text-shadow: 0 0 2px white, 0 0 5px white, 0 0 10px white;">Torres de Hanoi</h5>
+                            <small class="card-text fs-5 text-white graffiti-style mb-4">Un desafío legendario de lógica. Transporta la torre completa respetando la regla sagrada: nunca coloques un disco grande sobre uno pequeño.</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/memory.html" class="list-group-item list-group-item-action list-group-item-neon d-flex flex-column flex-md-row align-items-center p-5">
+                        <img src="imagenes/juego3.png" alt="Memoria" class="game-thumb rounded mb-3 mb-md-0 me-md-4" width="180" height="110" style="object-fit: cover;">
+                        <div class="text-center text-md-start">
+                            <h5 class="card-text fs-3 graffiti-style mb-4" style="color: black; text-shadow: 0 0 2px white, 0 0 5px white, 0 0 10px white;">Memoriza</h5>
+                            <small class="card-text fs-5 text-white graffiti-style mb-4">Pon a prueba tu agudeza visual. El tablero esconde secretos en pares; concéntrate, memoriza las posiciones y limpia el campo con precisión.</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/guess.html" class="list-group-item list-group-item-action list-group-item-neon d-flex flex-column flex-md-row align-items-center p-5">
+                        <img src="imagenes/juego4.png" alt="Adivina" class="game-thumb rounded mb-3 mb-md-0 me-md-4" width="180" height="110" style="object-fit: cover;">
+                        <div class="text-center text-md-start">
+                            <h5 class="card-text fs-3 graffiti-style mb-4" style="color: black; text-shadow: 0 0 2px white, 0 0 5px white, 0 0 10px white;">Adivina el Número</h5>
+                            <small class="card-text fs-5 text-white graffiti-style mb-4">¿Tienes un sexto sentido? La IA ha encriptado un número secreto. Usa tu intuición y las pistas de 'Alto' o 'Bajo' para descifrar el código.</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/rps.html" class="list-group-item list-group-item-action list-group-item-neon d-flex flex-column flex-md-row align-items-center p-5">
+                        <img src="imagenes/juego5.png" alt="RPS" class="game-thumb rounded mb-3 mb-md-0 me-md-4" width="180" height="110" style="object-fit: cover;">
+                        <div class="text-center text-md-start">
+                            <h5 class="card-text fs-3 graffiti-style mb-4" style="color: black; text-shadow: 0 0 2px white, 0 0 5px white, 0 0 10px white;">Piedra, Papel, Tijera</h5>
+                            <small class="card-text fs-5 text-white graffiti-style mb-4">El combate definitivo de azar. Enfréntate a la máquina en un duelo rápido donde la estrategia psicológica decide quién se lleva la gloria.</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-black py-4 border-top border-danger mt-auto" style="box-shadow: 0 -5px 20px rgba(255, 0, 0, 0.1);">
+        <div class="container text-center">
+            <p class="text-danger mb-0">© Paredes Venegas Danny Ariel</p>
+            <small class="text-primary">Programacion Web | 4to Semestre</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function playRandom() {
+            // Lista exacta de tus archivos de juegos
+            const games = [
+                'pages/tictactoe.html',
+                'pages/hanoi.html',
+                'pages/memory.html',
+                'pages/guess.html',
+                'pages/rps.html'
+            ];
+            
+            // Elegir uno al azar
+            const randomGame = games[Math.floor(Math.random() * games.length)];
+            
+            // Redirigir
+            window.location.href = randomGame;
+        }
+    </script>
+
+</body>
+</html>
